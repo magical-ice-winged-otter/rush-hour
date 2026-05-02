@@ -4,6 +4,7 @@
 
 #include "gba/types.h"
 
+
 static u16 RushHour_Position(const struct RushHourBoard* board, u16 x, u16 y) {
     return x + board->width * y;
 }
@@ -51,7 +52,7 @@ enum MoveResult RushHour_MakeMove(u16 x, u16 y, const struct RushHourBoard* game
         if (RH_BOARD_VALUE_AT(game_board, x, y) == RH_BOARD_VALUE_AT(game_board, peerX, peerY)) { 
             decidedX = peerX;
             decidedY = peerY;
-            if (dir_count++ == 2) {
+            if (++dir_count >= 2) {
                 return MOVE_AMBIGUOUS;
             }
         } 

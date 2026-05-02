@@ -127,3 +127,37 @@ TEST(RushHourLogic, MoveSuccess) {
        0, 0, 0, 0, 0, 0,
     }));
 }
+
+TEST(RushHourLogic, MoveAmbiguous) {
+    struct RushHourBoard gRushHourBoard;
+    u8 gBoard[WIDTH * HEIGHT] = {
+       0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 2,
+       0, 1, 1, 1, 0, 2,
+       0, 0, 0, 0, 0, 2,
+       0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 0,
+    };
+    ASSERT_EQ(
+        RushHour_MakeDefaultBoard(WIDTH, HEIGHT, 1, 2, gBoard, &gRushHourBoard), 
+        CREATE_SUCCESS);
+    u8 nextBoard_1[WIDTH * HEIGHT];
+    EXPECT_EQ(RushHour_MakeMove(2, 2, &gRushHourBoard, nextBoard_1), MOVE_AMBIGUOUS) << "Move (2, 2) should be ambigious!";
+}
+
+TEST(RushHourLogic, MoveInvalid) {
+    struct RushHourBoard gRushHourBoard;
+    u8 gBoard[WIDTH * HEIGHT] = {
+       0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 2,
+       0, 0, 1, 1, 1, 2,
+       0, 0, 0, 0, 0, 2,
+       0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 0,
+    };
+    ASSERT_EQ(
+        RushHour_MakeDefaultBoard(WIDTH, HEIGHT, 2, 2, gBoard, &gRushHourBoard), 
+        CREATE_SUCCESS);
+    u8 nextBoard_1[WIDTH * HEIGHT];
+    EXPECT_EQ(RushHour_MakeMove(2, 2, &gRushHourBoard, nextBoard_1), MOVE_INVALID) << "Move (2, 2) should be blocked!";
+}
